@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPulse — Дайджест маркетплейсов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">&#9889;</span>
+                <h1>Market<span class="highlight">Pulse</span></h1>
+            </div>
+            <p class="subtitle">Дайджест маркетплейсов для начинающих продавцов</p>
+        </div>
+    </header>
+
+    <!-- Фильтры по тегам -->
+    <section class="filters">
+        <div class="filters-container">
+            <span class="filter-label">Фильтр:</span>
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="США">США</button>
+            <button class="filter-btn" data-filter="Россия">Россия</button>
+            <button class="filter-btn" data-filter="Китай">Китай</button>
+            <button class="filter-btn" data-filter="Global">Global</button>
+            <button class="filter-btn" data-filter="B2B">B2B</button>
+            <button class="filter-btn" data-filter="Хендмейд">Хендмейд</button>
+            <button class="filter-btn" data-filter="Азия">Азия</button>
+        </div>
+    </section>
+
+    <!-- Карточки маркетплейсов -->
+    <main class="main">
+        <div class="cards-grid" id="cardsGrid">
+            {% for marketplace in marketplaces %}
+            <article class="card" data-tags="{{ marketplace.tags | join(', ') }}">
+                <div class="card-header" style="border-color: {{ marketplace.color }}">
+                    <span class="card-icon">{{ marketplace.icon }}</span>
+                    <h2 class="card-title">{{ marketplace.title }}</h2>
+                </div>
+                <p class="card-description">{{ marketplace.description }}</p>
+                <div class="card-tags">
+                    {% for tag in marketplace.tags %}
+                    <span class="tag" style="background: {{ marketplace.color }}22; color: {{ marketplace.color }}">
+                        {{ tag }}
+                    </span>
+                    {% endfor %}
+                </div>
+                <a href="{{ marketplace.url }}" target="_blank" rel="noopener noreferrer" class="card-button" style="background: {{ marketplace.color }}">
+                    Открыть материал
+                    <span class="arrow">&#8594;</span>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+
+        <!-- Сообщение, если ничего не найдено -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <p>&#128269; По выбранному фильтру карточек не найдено</p>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <p>&copy; 2026 MarketPulse. Дайджест для начинающих селлеров.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
